@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+:root {
+--color-bg: #f2f7ff;
+--color-card: #fffaf2;
+--color-text: #7a6ea1;
+--color-accent: #66cc99;
+--color-button: #6f9de8;
+--color-button-hover: #4f85df;
+--color-divider: #efe8f8;
+--overlay: rgba(0, 0, 0, 0.3);
+--shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+--modal-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+    
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+margin: 0;
+background-color: var(--color-bg);
+}
+
+.pricing {
+width: 300px;
+margin: auto;
+background-color: var(--color-card);
+box-shadow: var(--shadow);
+padding: 10px;
+text-align: center;
+color: var(--color-text);
+}
+
+
+
+
+.title {
+font-size: 22px;
+font-weight: bold;
+}
+
+.price {
+font-size: 18px;
+color: var(--color-accent);
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+}
+
+.features li {
+padding: 4px;
+border-bottom: 1px solid var(--color-divider);
+display: flex;
+align-items: center;
+}
+
+.features li::before {
+content: "✓";
+color: var(--color-accent);
+margin-right: 8px;
+}
+
+.btn {
+background: var(--color-button);
+color: #ffffff;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+}
+
+.btn:hover {
+background: var(--color-button-hover);
+}
+
+/* Centered confirmation modal */
+.modal-overlay {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: var(--overlay);
+display: none;
+align-items: center;
+justify-content: center;
+z-index: 1000;
+}
+
+.modal {
+background: var(--color-card);
+color: var(--color-text);
+padding: 16px 20px;
+border-radius: 8px;
+box-shadow: var(--modal-shadow);
+width: 320px;
+text-align: center;
+}
+
+.modal p {
+margin: 0 0 12px 0;
+}
+
+.modal-actions {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8px;
+margin-top: 12px;
+}
+
+.modal-actions button {
+width: 100%;
+box-sizing: border-box;
+padding: 10px 16px;
+}
+
+.btn-outline {
+background: transparent;
+color: var(--color-button);
+border: 1px solid var(--color-button);
+padding: 8px 16px;
+}
+</style>
+</head>
+<body>
+
+
+
+
+<div class="pricing">
+<h2 class="title">Basic Plan</h2>
+<p class="price">$9.99 /month</p>
+
+<ul class="features">
+<li>1 GB Storage</li>
+<li>Basic Support</li>
+<li>All Core Features</li>
+</ul>
+
+<button id="startTrialBtn" class="btn" type="button">Start Trial</button>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+const button = document.getElementById('startTrialBtn');
+const overlay = createOrGetConfirmModal();
+
+if (button) {
+button.addEventListener('click', function () {
+overlay.style.display = 'flex';
+});
+}
+});
+
+function createOrGetConfirmModal() {
+let overlay = document.getElementById('confirmOverlay');
+if (overlay) return overlay;
+
+overlay = document.createElement('div');
+overlay.id = 'confirmOverlay';
+overlay.className = 'modal-overlay';
+overlay.innerHTML = `
+  <div class="modal">
+    <p>Do you confirm your purchase?</p>
+    <div class="modal-actions">
+      <button class="btn" type="button" id="confirmYes">Confirm</button>
+      <button class="btn-outline" type="button" id="confirmNo">Cancel</button>
+    </div>
+  </div>
+`;
+
+document.body.appendChild(overlay);
+
+overlay.addEventListener('click', function (e) {
+if (e.target === overlay) overlay.style.display = 'none';
+});
+
+document.getElementById('confirmNo').addEventListener('click', function () {
+overlay.style.display = 'none';
+});
+
+document.getElementById('confirmYes').addEventListener('click', function () {
+overlay.style.display = 'none';
+const success = document.createElement('div');
+success.textContent = 'Purchase confirmed!';
+success.style.marginTop = '10px';
+success.style.color = getComputedStyle(document.documentElement).getPropertyValue('--color-accent') || '#66cc99';
+document.querySelector('.pricing')?.appendChild(success);
+});
+
+return overlay;
+}
+</script>
+
+</body>
+</html>
